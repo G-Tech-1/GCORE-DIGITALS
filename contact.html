@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | G-CORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root { --neon-cyan:#00f2ff; --neon-purple:#bc13fe; --deep-black:#050505; }
+        .hover-glow:hover { box-shadow:0 0 30px rgba(0,242,255,0.15); border-color:var(--neon-cyan); }
+        .section-tag { font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--neon-cyan); font-weight:700; }
+        .form-input { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:white; transition:all 0.3s ease; width:100%; }
+        .form-input:focus { outline:none; border-color:var(--neon-cyan); box-shadow:0 0 0 3px rgba(0,242,255,0.1); }
+        .form-input option { background:#111; }
+        .mobile-menu { display:none; position:fixed; inset:0; background:rgba(5,5,5,0.97); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu a { font-size:2rem; font-weight:700; color:#fff; text-decoration:none; transition:color 0.2s; }
+        .mobile-menu a:hover { color:#00f2ff; }
+        .hamburger-btn { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger-btn span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; }
+        @media(max-width:768px){ .hamburger-btn { display:flex; } .form-grid { grid-template-columns:1fr !important; } }
+    </style>
+</head>
+<body>
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="closeMobile()" style="position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;color:#666;background:none;border:none;cursor:pointer;">✕</button>
+        <a href="index.html" onclick="closeMobile()">Home</a>
+        <a href="gtech.html" onclick="closeMobile()">GTECH</a>
+        <a href="gstudios.html" onclick="closeMobile()">GSTUDIOS</a>
+        <a href="portfolio/portfolio.html" onclick="closeMobile()">Portfolio</a>
+        <a href="fashion.html" onclick="closeMobile()">Fashion</a>
+        <a href="contact.html" onclick="closeMobile()" style="color:var(--neon-cyan);border:1px solid rgba(0,242,255,0.4);padding:0.5rem 2rem;border-radius:100px;font-size:1rem;">Get in Touch</a>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav py-5 px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">G<span class="text-cyan-400">-CORE</span></a>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="hover:text-cyan-400 transition">GTECH</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GSTUDIOS</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" class="hover:text-yellow-500 transition">Fashion</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-6 py-2 border border-cyan-400/50 rounded-full text-xs font-bold text-cyan-400 uppercase">Get in Touch</a>
+                <div class="hamburger-btn" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-20 reveal">
+        <div class="text-center max-w-4xl mx-auto">
+            <p class="section-tag mb-8">Let's Build Something Incredible</p>
+            <h1 class="text-5xl md:text-8xl font-bold mb-12 tracking-tighter leading-none">
+                GET <br><span class="gradient-text">IN TOUCH</span>
+            </h1>
+            <p class="text-gray-400 text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed mb-16">
+                Ready to bring your vision to life? Whether it's GTech development, GStudios production, or fashion branding — I'm here.
+            </p>
+            <a href="#contact" class="inline-block px-12 py-4 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-xl font-bold rounded-full hover-glow transition-all duration-300 uppercase tracking-wider">
+                Start a Project
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-8 reveal">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-24">
+                <h2 class="text-6xl font-bold mb-6">Contact Information</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Reach out directly or fill out the form below. I respond within 24 hours.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <div class="p-8 bg-zinc-900/50 border border-white/10 rounded-3xl hover-glow transition-all">
+                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-2 font-bold">Email</p>
+                        <h3 class="text-2xl font-bold mb-1 gradient-text break-all">gtech9global@gmail.com</h3>
+                        <p class="text-gray-400 text-sm mb-4">Primary contact for all services</p>
+                        <a href="mailto:gtech9global@gmail.com?subject=New%20Collaboration%20Inquiry" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold text-sm transition">Send Email →</a>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <a href="https://www.linkedin.com/in/g-core" target="_blank" class="p-6 border border-white/10 rounded-2xl hover:border-cyan-400 hover-glow bg-zinc-900/50 transition flex items-center space-x-4 group">
+                            <span class="text-2xl">💼</span>
+                            <div>
+                                <p class="font-bold group-hover:text-cyan-400 transition text-sm">LinkedIn</p>
+                                <p class="text-gray-600 text-xs">g-core</p>
+                            </div>
+                        </a>
+                        <a href="https://www.instagram.com/gstudiosofficial" target="_blank" class="p-6 border border-white/10 rounded-2xl hover:border-purple-400 hover-glow bg-zinc-900/50 transition flex items-center space-x-4 group">
+                            <span class="text-2xl">📸</span>
+                            <div>
+                                <p class="font-bold group-hover:text-purple-400 transition text-sm">Instagram</p>
+                                <p class="text-gray-600 text-xs">@gstudiosofficial</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="p-6 bg-zinc-900/50 border border-white/5 rounded-2xl">
+                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-4 font-bold">Available For</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-cyan-500/30 rounded-full text-cyan-400 text-xs">Web Development</span>
+                            <span class="px-3 py-1 border border-purple-500/30 rounded-full text-purple-400 text-xs">Video Editing</span>
+                            <span class="px-3 py-1 border border-yellow-500/30 rounded-full text-yellow-400 text-xs">Brand Design</span>
+                            <span class="px-3 py-1 border border-white/20 rounded-full text-gray-400 text-xs">IT Consulting</span>
+                            <span class="px-3 py-1 border border-white/20 rounded-full text-gray-400 text-xs">Freelance</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="contactForm" class="space-y-5">
+                    <div class="form-grid grid md:grid-cols-2 gap-5">
+                        <input id="fname" type="text" placeholder="Your Name" class="form-input p-5 rounded-2xl text-base" required>
+                        <input id="femail" type="email" placeholder="your@email.com" class="form-input p-5 rounded-2xl text-base" required>
+                    </div>
+                    <input id="fsubject" type="text" placeholder="Subject" class="form-input p-5 rounded-2xl text-base" required>
+                    <select id="fservice" class="form-input p-5 rounded-2xl text-base" required>
+                        <option value="">Select a Service</option>
+                        <option>GTECH — Web Development</option>
+                        <option>GTECH — Brand & Graphic Design</option>
+                        <option>GTECH — IT Consultation</option>
+                        <option>GSTUDIOS — Video Editing</option>
+                        <option>GSTUDIOS — Cinematography</option>
+                        <option>Fashion — Brand Strategy</option>
+                        <option>General Inquiry</option>
+                    </select>
+                    <textarea id="fmessage" rows="6" placeholder="Tell me about your project..." class="form-input p-5 rounded-2xl text-base resize-vertical" required></textarea>
+                    <button type="submit" class="w-full p-5 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-lg font-bold rounded-2xl hover-glow transition-all duration-300 uppercase tracking-wider cursor-pointer border-none">
+                        Send Message →
+                    </button>
+                    <div id="successMsg" class="hidden text-center py-4 px-6 bg-green-500/10 border border-green-500/30 rounded-2xl text-green-400 font-bold text-sm">
+                        ✓ Message sent! I'll get back to you within 24 hours.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 border-t border-white/5 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="text-xl font-bold tracking-tighter mb-1">G<span class="text-cyan-400">-CORE</span></div>
+                <p class="text-gray-600 text-xs">Technology · Media · Lifestyle</p>
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-widest text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="hover:text-cyan-400 transition">GTech</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GStudios</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" class="hover:text-yellow-500 transition">Fashion</a>
+            </div>
+            <p class="text-gray-600 text-xs">© 2025 G-CORE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('fname').value;
+            const email = document.getElementById('femail').value;
+            const subject = document.getElementById('fsubject').value;
+            const service = document.getElementById('fservice').value;
+            const message = document.getElementById('fmessage').value;
+
+            const mailSubject = encodeURIComponent(`[G-CORE Contact] ${subject}`);
+            const mailBody = encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\nService: ${service}\n\nMessage:\n${message}`
+            );
+            window.open(`mailto:gtech9global@gmail.com?subject=${mailSubject}&body=${mailBody}`);
+
+            document.getElementById('successMsg').classList.remove('hidden');
+            this.reset();
+            setTimeout(() => document.getElementById('successMsg').classList.add('hidden'), 6000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GStudios Grooming | G-CORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root { --gold:#ffc400; --gold2:#ff8c00; --deep-black:#050505; }
+
+        .hover-glow-gold:hover { box-shadow:0 0 30px rgba(255,196,0,0.2); border-color:var(--gold); }
+        .section-tag { font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+        .gradient-gold { background:linear-gradient(90deg,#ffc400,#ff8c00); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+        .gradient-gold-bg { background:linear-gradient(135deg,#ffc400,#ff8c00); }
+
+        /* Mobile menu */
+        .mobile-menu { display:none; position:fixed; inset:0; background:rgba(5,5,5,0.97); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu a { font-size:2rem; font-weight:700; color:#fff; text-decoration:none; transition:color 0.2s; }
+        .hamburger-btn { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger-btn span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; }
+        @media(max-width:768px){ .hamburger-btn { display:flex; } }
+
+        /* Hero */
+        .hero-bg {
+            background: radial-gradient(ellipse at 60% 40%, rgba(255,196,0,0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 20% 80%, rgba(255,140,0,0.05) 0%, transparent 50%),
+                        var(--deep-black);
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            border:1px solid rgba(255,196,0,0.3); padding:0.35rem 1rem;
+            border-radius:100px; font-size:0.7rem; font-weight:700;
+            color:var(--gold); letter-spacing:0.1em; text-transform:uppercase;
+            background:rgba(255,196,0,0.05); margin-bottom:1.5rem;
+        }
+        .dot-pulse { width:7px; height:7px; background:var(--gold); border-radius:50%; animation:pulse 1.8s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+        /* Services grid */
+        .service-pill {
+            display:inline-flex; align-items:center; gap:0.5rem;
+            padding:0.6rem 1.25rem; border:1px solid rgba(255,196,0,0.2);
+            border-radius:100px; font-size:0.82rem; color:#ccc;
+            background:rgba(255,196,0,0.04); transition:all 0.25s; cursor:default;
+            font-family:'Space Grotesk',sans-serif;
+        }
+        .service-pill:hover { border-color:var(--gold); color:var(--gold); background:rgba(255,196,0,0.08); }
+        .service-pill .icon { font-size:1rem; }
+
+        /* Gallery section */
+        .gallery-grid {
+            display:flex; flex-wrap:wrap; gap:1rem;
+        }
+        .gallery-slot {
+            flex:1 1 200px; min-width:180px; max-width:260px;
+            aspect-ratio:3/4;
+            background:#111; border:2px dashed rgba(255,196,0,0.2);
+            border-radius:16px; display:flex; flex-direction:column;
+            align-items:center; justify-content:center; gap:0.5rem;
+            color:#444; font-size:0.75rem; text-align:center;
+            padding:1rem; transition:border-color 0.2s; overflow:hidden;
+            position:relative;
+        }
+        .gallery-slot:hover { border-color:rgba(255,196,0,0.4); }
+        .gallery-slot img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:14px; }
+        .gallery-slot-label { font-size:1.5rem; }
+
+        /* Booking form */
+        .form-input {
+            width:100%; background:rgba(255,255,255,0.04);
+            border:1px solid rgba(255,255,255,0.1); color:#fff;
+            border-radius:12px; padding:0.9rem 1.1rem;
+            font-family:'Space Grotesk',sans-serif; font-size:0.9rem;
+            outline:none; transition:border-color 0.25s;
+        }
+        .form-input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,196,0,0.08); }
+        .form-input option { background:#111; }
+        .form-input::placeholder { color:#444; }
+        .form-label { font-size:0.72rem; font-weight:700; color:#888; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.4rem; display:block; }
+
+        /* Map */
+        #bookingMap { height:300px; border-radius:16px; border:1px solid rgba(255,196,0,0.2); z-index:1; }
+        .leaflet-container { background:#0a0a0a; }
+
+        /* Step indicator */
+        .step { display:flex; align-items:flex-start; gap:1rem; margin-bottom:2rem; }
+        .step-num { width:36px; height:36px; border-radius:50%; background:rgba(255,196,0,0.1); border:1px solid rgba(255,196,0,0.3); display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:700; color:var(--gold); flex-shrink:0; }
+        .step-title { font-weight:700; font-size:0.95rem; margin-bottom:0.2rem; }
+        .step-desc { font-size:0.82rem; color:#555; }
+
+        /* Floating whatsapp */
+        .whatsapp-float { position:fixed; bottom:2rem; right:2rem; z-index:150; width:56px; height:56px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(37,211,102,0.4); transition:transform 0.2s; text-decoration:none; }
+        .whatsapp-float:hover { transform:scale(1.1); }
+        .whatsapp-float svg { width:28px; height:28px; fill:white; }
+
+        /* Confirm modal */
+        .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:500; align-items:center; justify-content:center; }
+        .modal-overlay.open { display:flex; }
+        .modal-box { background:#111; border:1px solid rgba(255,196,0,0.3); border-radius:20px; padding:2.5rem; max-width:480px; width:90%; text-align:center; }
+
+        .reveal { opacity:0; transform:translateY(40px); transition:all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="closeMobile()" style="position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;color:#666;background:none;border:none;cursor:pointer;">✕</button>
+        <a href="index.html" onclick="closeMobile()">Home</a>
+        <a href="gtech.html" onclick="closeMobile()">GTECH</a>
+        <a href="gstudios.html" onclick="closeMobile()">GSTUDIOS</a>
+        <a href="portfolio/portfolio.html" onclick="closeMobile()">Portfolio</a>
+        <a href="fashion.html" onclick="closeMobile()" style="color:var(--gold)">Grooming</a>
+        <a href="contact.html" onclick="closeMobile()" style="color:var(--gold);border:1px solid rgba(255,196,0,0.4);padding:0.5rem 2rem;border-radius:100px;font-size:1rem;">Get in Touch</a>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 glass-nav py-5 px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">G<span class="text-cyan-400">-CORE</span></a>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="hover:text-cyan-400 transition">GTECH</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GSTUDIOS</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" style="color:var(--gold)">Grooming</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-6 py-2 border border-white/20 rounded-full text-xs font-bold hover:bg-white hover:text-black transition uppercase">Get in Touch</a>
+                <div class="hamburger-btn" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero-bg min-h-screen flex items-center justify-center px-6 pt-24 text-center">
+        <div class="reveal max-w-4xl">
+            <div class="hero-badge"><span class="dot-pulse"></span> Now Accepting Home Service Bookings</div>
+            <p class="section-tag mb-5">Division 03</p>
+            <h1 class="text-6xl md:text-9xl font-bold tracking-tighter leading-none mb-8">
+                <span class="gradient-gold">ARTISAN</span><br>
+                <span style="color:#fff;">GROOMING</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
+                Precision haircuts, styling, and hair treatments — delivered to your doorstep anywhere in Benin City. 
+                We come to you.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#booking" class="px-10 py-4 gradient-gold-bg text-black font-bold rounded-full uppercase tracking-wider text-sm transition hover:opacity-90">Book Home Service →</a>
+                <a href="#services" class="px-10 py-4 border border-white/20 hover:border-yellow-500 hover:text-yellow-400 font-bold rounded-full uppercase tracking-wider text-sm transition">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-8 pb-40 space-y-32">
+
+        <!-- HOW IT WORKS -->
+        <section class="reveal">
+            <p class="section-tag mb-3">Simple Process</p>
+            <h2 class="text-4xl font-bold mb-12">How It Works</h2>
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="step-card p-7 bg-zinc-900 rounded-3xl border border-white/5 hover-glow-gold transition-all text-center">
+                    <div class="text-3xl mb-4">📋</div>
+                    <div class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Step 01</div>
+                    <h3 class="font-bold mb-2">Book Online</h3>
+                    <p class="text-gray-500 text-sm">Fill out the booking form — pick your service, date, time & drop your location on the map.</p>
+                </div>
+                <div class="step-card p-7 bg-zinc-900 rounded-3xl border border-white/5 hover-glow-gold transition-all text-center">
+                    <div class="text-3xl mb-4">✅</div>
+                    <div class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Step 02</div>
+                    <h3 class="font-bold mb-2">Get Confirmed</h3>
+                    <p class="text-gray-500 text-sm">You'll receive a WhatsApp confirmation within minutes with your appointment details.</p>
+                </div>
+                <div class="step-card p-7 bg-zinc-900 rounded-3xl border border-white/5 hover-glow-gold transition-all text-center">
+                    <div class="text-3xl mb-4">🚗</div>
+                    <div class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Step 03</div>
+                    <h3 class="font-bold mb-2">We Come to You</h3>
+                    <p class="text-gray-500 text-sm">Your barber arrives at your location fully equipped, on time, ready to work.</p>
+                </div>
+                <div class="step-card p-7 bg-zinc-900 rounded-3xl border border-white/5 hover-glow-gold transition-all text-center">
+                    <div class="text-3xl mb-4">💈</div>
+                    <div class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Step 04</div>
+                    <h3 class="font-bold mb-2">Fresh Cut</h3>
+                    <p class="text-gray-500 text-sm">Sit back, relax, and walk out — without leaving your home.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="reveal">
+            <p class="section-tag mb-3">What We Offer</p>
+            <h2 class="text-4xl font-bold mb-4">Our Services</h2>
+            <p class="text-gray-500 mb-10 max-w-xl">From classic fades to full hair treatment — all done at your location.</p>
+            <div class="flex flex-wrap gap-3">
+                <span class="service-pill"><span class="icon">✂️</span> Fade</span>
+                <span class="service-pill"><span class="icon">✂️</span> Taper Fade</span>
+                <span class="service-pill"><span class="icon">📐</span> Lineup / Edge Up</span>
+                <span class="service-pill"><span class="icon">🪒</span> Skin Fade</span>
+                <span class="service-pill"><span class="icon">⭕</span> Afro Shape Up</span>
+                <span class="service-pill"><span class="icon">🧶</span> Braid / Cornrows</span>
+                <span class="service-pill"><span class="icon">🌀</span> Dreadlock Maintenance</span>
+                <span class="service-pill"><span class="icon">🧔</span> Beard Trim & Shape</span>
+                <span class="service-pill"><span class="icon">👩</span> Women's Haircut & Styling</span>
+                <span class="service-pill"><span class="icon">💆</span> Hair Treatment</span>
+                <span class="service-pill"><span class="icon">🌊</span> Waves & Texturizing</span>
+                <span class="service-pill"><span class="icon">💇</span> Kids Haircut</span>
+                <span class="service-pill"><span class="icon">✨</span> Hair Coloring</span>
+                <span class="service-pill"><span class="icon">🧴</span> Deep Conditioning</span>
+                <span class="service-pill"><span class="icon">🌿</span> Scalp Treatment</span>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="reveal" id="style-gallery">
+            <p class="section-tag mb-3">Our Work</p>
+            <h2 class="text-4xl font-bold mb-3">Style Gallery</h2>
+            <p class="text-gray-500 mb-8 max-w-xl text-sm">Don't see what you want? Describe it in the booking form.</p>
+
+            <!-- IMAGE SLOTS — Replace src="" with your image paths -->
+            <div class="gallery-grid">
+                <!-- SLOT 1 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2072.JPG" alt="Style 1">
+                    <span class="gallery-slot-label">✂️</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut1.jpg</span>
+                </div>
+                <!-- SLOT 2 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2084.JPG" alt="Style 2">
+                    <span class="gallery-slot-label">💈</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut2.jpg</span>
+                </div>
+                <!-- SLOT 3 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2074.JPG" alt="Style 3">
+                    <span class="gallery-slot-label">🪒</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut3.jpg</span>
+                </div>
+                <!-- SLOT 4 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2075.JPG" alt="Style 4">
+                    <span class="gallery-slot-label">✨</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut4.jpg</span>
+                </div>
+                <!-- SLOT 5 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2076.JPG" alt="Style 5">
+                    <span class="gallery-slot-label">🧔</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut5.jpg</span>
+                </div>
+                <!-- SLOT 6 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2077.JPG" alt="Style 6">
+                    <span class="gallery-slot-label">👩</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut6.jpg</span>
+                </div>
+                <!-- SLOT 7 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2079.JPG" alt="Style 7">
+                    <span class="gallery-slot-label">🌀</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut7.jpg</span>
+                </div>
+                <!-- SLOT 8 -->
+                <div class="gallery-slot">
+                    <img src="assets/grooming/IMG_2083.JPG" alt="Style 8">
+                    <span class="gallery-slot-label">🧶</span>
+                    <span>Add Image</span>
+                    <span style="font-size:0.65rem;color:#333;">assets/grooming/cut8.jpg</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING FORM -->
+        <section id="booking" class="reveal">
+            <p class="section-tag mb-3">Home Service</p>
+            <h2 class="text-4xl font-bold mb-3">Book Your Appointment</h2>
+            <p class="text-gray-500 mb-10 max-w-xl">Fill in your details, pick your service and time, then drop a pin on the map so we know exactly where to meet you.</p>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+                <!-- LEFT: Form -->
+                <form id="bookingForm" class="space-y-5">
+
+                    <!-- Name & Phone -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Full Name</label>
+                            <input id="bName" type="text" class="form-input" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="form-label">WhatsApp Number</label>
+                            <input id="bPhone" type="tel" class="form-input" placeholder="+234 800 000 0000" required>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label class="form-label">Email Address</label>
+                        <input id="bEmail" type="email" class="form-input" placeholder="you@email.com">
+                    </div>
+
+                    <!-- Service -->
+                    <div>
+                        <label class="form-label">Service</label>
+                        <select id="bService" class="form-input" required>
+                            <option value="">— Select a service —</option>
+                            <optgroup label="Men's Hair">
+                                <option>Fade</option>
+                                <option>Taper Fade</option>
+                                <option>Skin Fade</option>
+                                <option>Lineup / Edge Up</option>
+                                <option>Afro Shape Up</option>
+                                <option>Waves & Texturizing</option>
+                                <option>Kids Haircut</option>
+                            </optgroup>
+                            <optgroup label="Women's Hair">
+                                <option>Women's Haircut & Styling</option>
+                                <option>Braid / Cornrows</option>
+                                <option>Dreadlock Maintenance</option>
+                                <option>Hair Coloring</option>
+                            </optgroup>
+                            <optgroup label="Beard">
+                                <option>Beard Trim & Shape</option>
+                            </optgroup>
+                            <optgroup label="Hair Treatment">
+                                <option>Deep Conditioning</option>
+                                <option>Scalp Treatment</option>
+                                <option>Full Hair Treatment</option>
+                            </optgroup>
+                            <option>Other (I'll describe below)</option>
+                        </select>
+                    </div>
+
+                    <!-- Date & Time -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Preferred Date</label>
+                            <input id="bDate" type="date" class="form-input" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Preferred Time</label>
+                            <input id="bTime" type="time" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <!-- Location text -->
+                    <div>
+                        <label class="form-label">Home Address / Landmark</label>
+                        <input id="bAddress" type="text" class="form-input" placeholder="e.g. No. 5 Sakponba Road, Benin City" required>
+                    </div>
+
+                    <!-- Style Reference -->
+                    <div>
+                        <label class="form-label">Style Description <span style="color:#555;font-weight:400;text-transform:none;">(optional — describe if you didn't find your style in the gallery)</span></label>
+                        <textarea id="bDescription" rows="4" class="form-input resize-vertical" placeholder="e.g. Low fade on the sides, waves on top, sharp lineup, skin fade near the ears..."></textarea>
+                    </div>
+
+                    <!-- Map instruction -->
+                    <div class="p-4 bg-zinc-900 rounded-2xl border border-yellow-500/10">
+                        <p class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-1">📍 Drop Your Pin</p>
+                        <p class="text-gray-500 text-sm">Click anywhere on the map on the right to mark your exact location. This helps your barber navigate directly to you.</p>
+                        <p id="pinStatus" class="text-yellow-400 text-xs mt-2 font-bold">⚠ No pin dropped yet — please mark your location on the map</p>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="w-full py-5 gradient-gold-bg text-black font-bold rounded-2xl uppercase tracking-wider text-base cursor-pointer border-none transition hover:opacity-90">
+                        Confirm Booking →
+                    </button>
+                </form>
+
+                <!-- RIGHT: Map + Info -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="form-label mb-3 block">📍 Mark Your Location</label>
+                        <div id="bookingMap"></div>
+                        <p class="text-gray-600 text-xs mt-2">Tap/click on the map to drop your pin. You can drag the pin to adjust.</p>
+                    </div>
+
+                    <!-- Contact info -->
+                    <div class="p-6 bg-zinc-900 rounded-2xl border border-white/5 space-y-4">
+                        <p class="section-tag">Direct Contact</p>
+                        <a href="https://wa.me/2349153548618?text=Hi%20Godwin%2C%20I%20want%20to%20book%20a%20grooming%20session" target="_blank"
+                           class="flex items-center gap-3 p-4 bg-green-900/20 border border-green-500/20 rounded-xl hover:border-green-400 transition group">
+                            <span class="text-2xl">💬</span>
+                            <div>
+                                <p class="font-bold text-sm group-hover:text-green-400 transition">WhatsApp Us</p>
+                                <p class="text-gray-600 text-xs">Fastest response — tap to chat now</p>
+                            </div>
+                        </a>
+                        <a href="mailto:gtech9global@gmail.com?subject=Grooming%20Booking" 
+                           class="flex items-center gap-3 p-4 bg-zinc-800 border border-white/5 rounded-xl hover:border-yellow-500/40 transition group">
+                            <span class="text-2xl">✉️</span>
+                            <div>
+                                <p class="font-bold text-sm group-hover:text-yellow-400 transition">Email Booking</p>
+                                <p class="text-gray-600 text-xs">gtech9global@gmail.com</p>
+                            </div>
+                        </a>
+                        <div class="p-4 bg-zinc-800/50 rounded-xl">
+                            <p class="text-xs font-bold text-yellow-500 uppercase tracking-widest mb-2">Service Area</p>
+                            <p class="text-gray-400 text-sm">Primarily Benin City, Nigeria. Surrounding areas available — contact us to confirm.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="text-xl font-bold tracking-tighter mb-1">G<span class="text-cyan-400">-CORE</span></div>
+                <p class="text-gray-600 text-xs">Technology · Media · Lifestyle</p>
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-widest text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="hover:text-cyan-400 transition">GTech</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GStudios</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="contact.html" class="hover:text-white transition">Contact</a>
+            </div>
+            <p class="text-gray-600 text-xs">© 2025 G-CORE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/2349153548618?text=Hi%20Godwin%2C%20I%27d%20like%20to%20book%20a%20grooming%20session" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.163 0 0 7.163 0 16c0 2.833.737 5.494 2.027 7.807L0 32l8.418-2.008A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.772-1.851l-.485-.288-5.003 1.194 1.215-4.876-.315-.5A13.253 13.253 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.927c-.398-.199-2.353-1.161-2.718-1.293-.365-.133-.63-.199-.895.199-.265.398-1.028 1.293-1.26 1.56-.232.265-.465.298-.863.1-.398-.199-1.681-.619-3.203-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.697.199-.232.265-.398.398-.664.133-.265.066-.497-.033-.697-.1-.199-.895-2.156-1.227-2.953-.323-.774-.65-.669-.895-.682l-.762-.013c-.265 0-.697.1-.1063.497-.365.398-1.393 1.36-1.393 3.317 0 1.957 1.426 3.847 1.624 4.113.199.265 2.806 4.282 6.796 6.007.95.41 1.692.655 2.27.838.954.303 1.822.26 2.509.158.765-.114 2.353-.962 2.685-1.89.332-.928.332-1.724.232-1.89-.1-.165-.365-.265-.762-.464z"/>
+        </svg>
+    </a>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div style="font-size:3rem;margin-bottom:1rem;">💈</div>
+            <h3 class="text-2xl font-bold mb-2 gradient-gold">Booking Confirmed!</h3>
+            <p class="text-gray-400 text-sm mb-6" id="confirmText">Your appointment request has been submitted. You'll receive a WhatsApp confirmation shortly.</p>
+            <div class="flex gap-3 justify-center flex-wrap">
+                <a id="waConfirmLink" href="#" target="_blank" class="px-6 py-3 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl text-sm uppercase tracking-wider transition">
+                    💬 Open WhatsApp
+                </a>
+                <button onclick="document.getElementById('confirmModal').classList.remove('open')" class="px-6 py-3 border border-white/20 hover:border-yellow-500 rounded-xl text-sm font-bold uppercase tracking-wider cursor-pointer bg-transparent text-white transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Nav
+        function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+        // Set min date to today
+        document.getElementById('bDate').min = new Date().toISOString().split('T')[0];
+
+        // ── MAP ──
+        const map = L.map('bookingMap').setView([6.3350, 5.6276], 13); // Benin City
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        let clientMarker = null;
+        let pinCoords = null;
+
+        const goldIcon = L.divIcon({
+            html: `<div style="width:28px;height:28px;background:linear-gradient(135deg,#ffc400,#ff8c00);border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 4px 12px rgba(255,196,0,0.5);"></div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 28],
+            className: ''
+        });
+
+        map.on('click', function(e) {
+            pinCoords = e.latlng;
+            if (clientMarker) {
+                clientMarker.setLatLng(e.latlng);
+            } else {
+                clientMarker = L.marker(e.latlng, { icon: goldIcon, draggable: true }).addTo(map);
+                clientMarker.on('dragend', function(ev) {
+                    pinCoords = ev.target.getLatLng();
+                    document.getElementById('pinStatus').textContent = `✅ Pin set at ${pinCoords.lat.toFixed(5)}, ${pinCoords.lng.toFixed(5)}`;
+                    document.getElementById('pinStatus').style.color = '#00FF94';
+                });
+            }
+            document.getElementById('pinStatus').textContent = `✅ Pin set at ${pinCoords.lat.toFixed(5)}, ${pinCoords.lng.toFixed(5)}`;
+            document.getElementById('pinStatus').style.color = '#00FF94';
+        });
+
+        // ── BOOKING FORM ──
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name     = document.getElementById('bName').value.trim();
+            const phone    = document.getElementById('bPhone').value.trim();
+            const email    = document.getElementById('bEmail').value.trim();
+            const service  = document.getElementById('bService').value;
+            const date     = document.getElementById('bDate').value;
+            const time     = document.getElementById('bTime').value;
+            const address  = document.getElementById('bAddress').value.trim();
+            const desc     = document.getElementById('bDescription').value.trim();
+
+            if (!pinCoords) {
+                document.getElementById('pinStatus').textContent = '❌ Please drop a pin on the map before submitting!';
+                document.getElementById('pinStatus').style.color = '#ff4444';
+                document.getElementById('bookingMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const mapsLink = `https://www.google.com/maps?q=${pinCoords.lat},${pinCoords.lng}`;
+            const formattedDate = new Date(date).toLocaleDateString('en-NG', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+            // WhatsApp message
+            const waMsg = encodeURIComponent(
+`Hello Godwin! I'd like to book a grooming session 💈
+
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+${email ? `📧 *Email:* ${email}` : ''}
+
+✂️ *Service:* ${service}
+📅 *Date:* ${formattedDate}
+⏰ *Time:* ${time}
+📍 *Address:* ${address}
+🗺️ *My Location (Map Pin):* ${mapsLink}
+${desc ? `\n💬 *Style Description:* ${desc}` : ''}
+
+Kindly confirm my appointment. Thank you!`
+            );
+
+            // Email
+            const emailSubject = encodeURIComponent(`Grooming Booking — ${name} — ${service}`);
+            const emailBody = encodeURIComponent(
+`New Grooming Booking Request
+
+Name: ${name}
+Phone: ${phone}
+Email: ${email || 'N/A'}
+Service: ${service}
+Date: ${formattedDate}
+Time: ${time}
+Address: ${address}
+Map Pin: ${mapsLink}
+Style Description: ${desc || 'N/A'}`
+            );
+
+            // Open both
+            const waLink = `https://wa.me/2349000000000?text=${waMsg}`;
+            document.getElementById('waConfirmLink').href = waLink;
+            document.getElementById('confirmText').textContent = `Booking for ${name} — ${service} on ${formattedDate} at ${time}. WhatsApp & email will open now.`;
+
+            // Open modal
+            document.getElementById('confirmModal').classList.add('open');
+
+            // Open WhatsApp
+            window.open(waLink, '_blank');
+
+            // Open email after slight delay
+            setTimeout(() => {
+                window.location.href = `mailto:gtech9global@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+            }, 1200);
+
+            this.reset();
+            if (clientMarker) { map.removeLayer(clientMarker); clientMarker = null; pinCoords = null; }
+            document.getElementById('pinStatus').textContent = '⚠ No pin dropped yet — please mark your location on the map';
+            document.getElementById('pinStatus').style.color = '#ffc400';
+        });
+    </script>
+</body>
+</html>

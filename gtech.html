@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTECH | Brand & Software Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hover-glow:hover { box-shadow:0 0 30px rgba(0,242,255,0.15); border-color:var(--neon-cyan); }
+        .section-tag { font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--neon-cyan); font-weight:700; }
+        .mobile-menu { display:none; position:fixed; inset:0; background:rgba(5,5,5,0.97); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu a { font-size:2rem; font-weight:700; color:#fff; text-decoration:none; transition:color 0.2s; }
+        .mobile-menu a:hover { color:#00f2ff; }
+        .hamburger-btn { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger-btn span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; }
+        @media(max-width:768px){ .hamburger-btn { display:flex; } }
+        .service-card { transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-6px); }
+    </style>
+</head>
+<body>
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="closeMobile()" style="position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;color:#666;background:none;border:none;cursor:pointer;">✕</button>
+        <a href="index.html" onclick="closeMobile()">Home</a>
+        <a href="gtech.html" onclick="closeMobile()" style="color:var(--neon-cyan)">GTECH</a>
+        <a href="gstudios.html" onclick="closeMobile()">GSTUDIOS</a>
+        <a href="portfolio/portfolio.html" onclick="closeMobile()">Portfolio</a>
+        <a href="fashion.html" onclick="closeMobile()">Grooming</a>
+        <a href="contact.html" onclick="closeMobile()" style="color:var(--neon-cyan);border:1px solid rgba(0,242,255,0.4);padding:0.5rem 2rem;border-radius:100px;font-size:1rem;">Get in Touch</a>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 glass-nav py-5 px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">G<span class="text-cyan-400">-CORE</span></a>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="text-cyan-400 transition">GTECH</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GSTUDIOS</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" class="hover:text-yellow-500 transition">Grooming</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-6 py-2 border border-white/20 rounded-full text-xs font-bold hover:bg-white hover:text-black transition uppercase">Get in Touch</a>
+                <div class="hamburger-btn" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-24 reveal">
+        <div class="text-center max-w-4xl">
+            <p class="section-tag mb-8">Division 01</p>
+            <h1 class="text-6xl md:text-9xl font-bold mb-8 gradient-text tracking-tighter">GTECH</h1>
+            <p class="text-gray-400 text-xl leading-relaxed max-w-2xl mx-auto mb-12">
+                Software architecture, brand design, and digital solutions engineered for performance and precision.
+            </p>
+            <a href="contact.html" class="inline-block px-10 py-4 bg-cyan-500 hover:bg-cyan-400 text-black font-bold rounded-full uppercase tracking-wider transition text-sm">Start a Project →</a>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <main class="max-w-7xl mx-auto px-8 pb-40">
+        <div class="reveal mb-16">
+            <p class="section-tag mb-3">What We Build</p>
+            <h2 class="text-4xl font-bold">Services</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 reveal">
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">⚡</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">Web Development</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">Responsive React & Tailwind architectures built for performance. Fast, clean, and scalable platforms.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ React / Vite / Tailwind CSS</li>
+                    <li>→ JavaScript / HTML / CSS</li>
+                    <li>→ Performance optimization</li>
+                </ul>
+            </div>
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">🎨</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">Brand & Graphic Design</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">3D metallic logos, UI/UX layouts, and complete visual identities using Photoshop & CorelDRAW.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ Logo & Identity Systems</li>
+                    <li>→ Hero banners & print assets</li>
+                    <li>→ Adobe Photoshop / CorelDRAW</li>
+                </ul>
+            </div>
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">🖼️</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">Image Editing</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">Professional retouching, compositing, and creative visual manipulation for any medium or platform.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ Photo retouching & compositing</li>
+                    <li>→ Background removal & edits</li>
+                    <li>→ Social media visuals</li>
+                </ul>
+            </div>
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">🧠</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">IT Consultations</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">Strategic technology guidance, platform architecture advice, and digital transformation consulting.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ Tech stack recommendations</li>
+                    <li>→ Platform architecture planning</li>
+                    <li>→ Digital transformation strategy</li>
+                </ul>
+            </div>
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">🏪</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">Digital Store Architecture</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">Complete e-commerce platform design — inventory layouts, product pages, and retail experiences.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ E-commerce UI layouts</li>
+                    <li>→ Product catalog design</li>
+                    <li>→ Checkout flow optimization</li>
+                </ul>
+            </div>
+            <div class="service-card p-10 bg-zinc-900 rounded-3xl border border-white/5 hover-glow">
+                <div class="text-3xl mb-6">🤖</div>
+                <h3 class="text-xl font-bold mb-4 text-cyan-400">AI-Assisted Workflows</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">Leveraging AI tools to accelerate design, development, and content production pipelines.</p>
+                <ul class="text-gray-600 text-xs space-y-2">
+                    <li>→ AI-powered design generation</li>
+                    <li>→ Workflow automation</li>
+                    <li>→ Content acceleration</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Clients -->
+        <div class="reveal mt-32">
+            <p class="section-tag mb-3">Trusted By</p>
+            <h2 class="text-4xl font-bold mb-12">Past Clients</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-zinc-900 rounded-2xl border border-white/5 text-center hover-glow transition-all">
+                    <div class="text-2xl mb-3">🏫</div>
+                    <p class="font-bold text-sm">Lincoln High School</p>
+                    <p class="text-gray-600 text-xs mt-1">Education</p>
+                </div>
+                <div class="p-6 bg-zinc-900 rounded-2xl border border-white/5 text-center hover-glow transition-all">
+                    <div class="text-2xl mb-3">🚗</div>
+                    <p class="font-bold text-sm">AUTODEAR</p>
+                    <p class="text-gray-600 text-xs mt-1">Luxury Automotive</p>
+                </div>
+                <div class="p-6 bg-zinc-900 rounded-2xl border border-white/5 text-center hover-glow transition-all">
+                    <div class="text-2xl mb-3">🍬</div>
+                    <p class="font-bold text-sm">Princess Confectionery</p>
+                    <p class="text-gray-600 text-xs mt-1">F&B Brand</p>
+                </div>
+                <div class="p-6 bg-zinc-900 rounded-2xl border border-white/5 text-center hover-glow transition-all">
+                    <div class="text-2xl mb-3">👗</div>
+                    <p class="font-bold text-sm">Sol Apparel</p>
+                    <p class="text-gray-600 text-xs mt-1">Fashion Brand</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="reveal mt-32 text-center">
+            <h2 class="text-5xl font-bold mb-6">Ready to build?</h2>
+            <p class="text-gray-400 mb-10 max-w-xl mx-auto">Let's architect something exceptional together. Reach out and let's get started.</p>
+            <a href="contact.html" class="inline-block px-12 py-5 bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 font-bold rounded-full uppercase tracking-wider transition text-sm hover-glow">Get In Touch →</a>
+        </div>
+    </main>
+
+    <footer class="py-16 border-t border-white/5 px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <div class="text-xl font-bold tracking-tighter mb-1">G<span class="text-cyan-400">-CORE</span></div>
+                <p class="text-gray-600 text-xs">Technology · Media · Lifestyle</p>
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs font-bold uppercase tracking-widest text-gray-500">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gstudios.html" class="hover:text-purple-400 transition">GStudios</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" class="hover:text-yellow-500 transition">Fashion</a>
+                <a href="contact.html" class="hover:text-white transition">Contact</a>
+            </div>
+            <p class="text-gray-600 text-xs">© 2025 G-CORE. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+    </script>
+</body>
+</html>

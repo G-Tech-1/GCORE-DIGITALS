@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GSTUDIOS | Cinematic Production · G-CORE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --purple: #bc13fe;
+            --purple2: #7c3aed;
+            --cyan: #00f2ff;
+            --deep-black: #050505;
+            --card: #0d0d0d;
+            --border: #1a1a1a;
+        }
+
+        * { scroll-behavior: smooth; box-sizing: border-box; }
+        body { background: var(--deep-black); color: #fff; font-family: 'Space Grotesk', sans-serif; overflow-x: hidden; }
+
+        /* Noise texture */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 0; opacity: 0.5;
+        }
+
+        .glass-nav {
+            background: rgba(5,5,5,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(188,19,254,0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .gradient-purple { background: linear-gradient(135deg, var(--purple), var(--purple2)); }
+        .hover-glow:hover { box-shadow: 0 0 35px rgba(188,19,254,0.2); border-color: var(--purple) !important; }
+        .section-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); font-weight: 700; }
+
+        /* Mobile menu */
+        .mobile-menu { display:none; position:fixed; inset:0; background:rgba(5,5,5,0.97); z-index:200; flex-direction:column; align-items:center; justify-content:center; gap:2.5rem; }
+        .mobile-menu.open { display:flex; }
+        .mobile-menu a { font-size:2rem; font-weight:700; color:#fff; text-decoration:none; transition:color 0.2s; }
+        .hamburger-btn { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+        .hamburger-btn span { display:block; width:22px; height:2px; background:#fff; border-radius:2px; transition:0.3s; }
+        @media(max-width:768px) { .hamburger-btn { display:flex; } }
+
+        /* Hero */
+        .hero-bg {
+            background:
+                radial-gradient(ellipse at 70% 30%, rgba(188,19,254,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(0,242,255,0.06) 0%, transparent 50%),
+                var(--deep-black);
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(188,19,254,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(188,19,254,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            border: 1px solid rgba(188,19,254,0.35); padding: 0.35rem 1rem;
+            border-radius: 100px; font-size: 0.7rem; font-weight: 700;
+            color: var(--purple); background: rgba(188,19,254,0.06);
+            letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.5rem;
+        }
+        .live-dot { width: 7px; height: 7px; background: var(--purple); border-radius: 50%; animation: pulse 1.8s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+        /* Stats bar */
+        .stat-bar { border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 3rem; display: flex; gap: 3rem; flex-wrap: wrap; }
+        .stat-num { font-size: 2rem; font-weight: 700; background: linear-gradient(90deg, var(--purple), var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .stat-label { font-size: 0.72rem; color: #555; margin-top: 0.2rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+        /* Section */
+        section { padding: 5rem 2rem; position: relative; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+
+        /* Services */
+        .service-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 2rem; transition: all 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--purple), var(--cyan));
+            transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { border-color: rgba(188,19,254,0.3); transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+
+        /* YouTube section */
+        .yt-section { background: #0a0a0a; }
+        .yt-hero {
+            background: linear-gradient(135deg, rgba(188,19,254,0.08), rgba(0,242,255,0.04));
+            border: 1px solid rgba(188,19,254,0.15);
+            border-radius: 20px; padding: 2rem; margin-bottom: 2rem;
+        }
+        .yt-embed-wrap {
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+            border-radius: 14px; background: #000;
+        }
+        .yt-embed-wrap iframe { position: absolute; top:0; left:0; width:100%; height:100%; border:none; border-radius: 14px; }
+
+        /* Social platform cards */
+        .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin-top: 2.5rem; }
+        .platform-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; padding: 1.75rem; display: flex;
+            align-items: center; gap: 1.25rem; text-decoration: none; color: #fff;
+            transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .platform-card::after {
+            content: '→'; position: absolute; right: 1.5rem; top: 50%;
+            transform: translateY(-50%) translateX(8px); opacity: 0;
+            transition: all 0.3s; font-size: 1rem; color: var(--purple);
+        }
+        .platform-card:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+        .platform-card:hover { border-color: rgba(188,19,254,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+        .platform-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+        .platform-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .platform-handle { font-size: 0.78rem; color: #555; }
+        .platform-badge { font-size: 0.62rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 100px; margin-top: 0.3rem; display: inline-block; }
+        .badge-live { background: rgba(188,19,254,0.15); color: var(--purple); border: 1px solid rgba(188,19,254,0.2); }
+        .badge-soon { background: rgba(255,255,255,0.05); color: #444; border: 1px solid #222; }
+
+        /* Reel / work grid */
+        .reel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+        .reel-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; overflow: hidden; transition: all 0.35s;
+        }
+        .reel-card:hover { border-color: rgba(188,19,254,0.3); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+        .reel-thumb {
+            height: 180px; background: linear-gradient(135deg, #111, #1a1a1a);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; position: relative; overflow: hidden;
+        }
+        .reel-thumb img { width:100%; height:100%; object-fit:cover; opacity:0.75; transition:0.4s; }
+        .reel-card:hover .reel-thumb img { opacity: 1; transform: scale(1.05); }
+        .reel-body { padding: 1.25rem; }
+        .reel-tag { font-size: 0.65rem; font-weight: 700; color: var(--purple); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+        .reel-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.35rem; }
+        .reel-desc { font-size: 0.8rem; color: #555; line-height: 1.6; }
+
+        /* Reveal */
+        .reveal { opacity:0; transform:translateY(35px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .reveal.active { opacity:1; transform:translateY(0); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 3rem 2rem; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--deep-black); }
+        ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 2px; }
+
+        @media(max-width:768px) {
+            .stat-bar { gap: 1.5rem; }
+            .hero-name { font-size: 3.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button onclick="closeMobile()" style="position:absolute;top:1.5rem;right:2rem;font-size:1.5rem;color:#666;background:none;border:none;cursor:pointer;">✕</button>
+        <a href="index.html" onclick="closeMobile()">Home</a>
+        <a href="gtech.html" onclick="closeMobile()">GTECH</a>
+        <a href="gstudios.html" onclick="closeMobile()" style="color:var(--purple)">GSTUDIOS</a>
+        <a href="portfolio/portfolio.html" onclick="closeMobile()">Portfolio</a>
+        <a href="fashion.html" onclick="closeMobile()">Grooming</a>
+        <a href="contact.html" onclick="closeMobile()" style="color:var(--purple);border:1px solid rgba(188,19,254,0.4);padding:0.5rem 2rem;border-radius:100px;font-size:1rem;">Get in Touch</a>
+    </div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 glass-nav py-5 px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold tracking-tighter">G<span class="text-cyan-400">-CORE</span></a>
+            <div class="hidden md:flex space-x-10 text-xs font-bold uppercase tracking-widest text-gray-400">
+                <a href="index.html" class="hover:text-white transition">Home</a>
+                <a href="gtech.html" class="hover:text-cyan-400 transition">GTECH</a>
+                <a href="gstudios.html" style="color:var(--purple)">GSTUDIOS</a>
+                <a href="portfolio/portfolio.html" class="hover:text-white transition">Portfolio</a>
+                <a href="fashion.html" class="hover:text-yellow-500 transition">Grooming</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="hidden md:inline-block px-6 py-2 border border-white/20 rounded-full text-xs font-bold hover:bg-white hover:text-black transition uppercase">Get in Touch</a>
+                <div class="hamburger-btn" onclick="toggleMobile()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+    <section class="hero-bg min-h-screen flex items-center justify-center px-6 pt-24 text-center relative overflow-hidden">
+        <div class="hero-grid"></div>
+        <div class="reveal relative z-10 max-w-5xl mx-auto">
+            <div class="live-badge"><span class="live-dot"></span> Now Creating · Cinematic Production</div>
+            <p class="section-tag mb-5">Division 02 · GStudios</p>
+            <h1 class="hero-name font-bold tracking-tighter leading-none mb-8" style="font-size:clamp(3.5rem,9vw,8rem)">
+                <span class="gradient-text">CINEMATIC</span><br>
+                <span style="color:#fff;">PRODUCTION</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-12">
+                High-end video editing, motion graphics, cinematography, and content creation — 
+                crafted to tell your story with impact across every screen.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#youtube" class="px-10 py-4 gradient-purple text-white font-bold rounded-full uppercase tracking-wider text-sm transition hover:opacity-90">Watch Our Work ↓</a>
+                <a href="#socials" class="px-10 py-4 border border-white/15 hover:border-purple-500 hover:text-purple-400 font-bold rounded-full uppercase tracking-wider text-sm transition">Follow GStudios</a>
+            </div>
+            <div class="stat-bar justify-center">
+                <div><div class="stat-num">4+</div><div class="stat-label">Platforms</div></div>
+                <div><div class="stat-num">2+</div><div class="stat-label">Years Active</div></div>
+                <div><div class="stat-num">∞</div><div class="stat-label">Stories Told</div></div>
+                <div><div class="stat-num">HD</div><div class="stat-label">Production Quality</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ SERVICES ═══════════════════════════════════════ -->
+    <section>
+        <div class="section-inner">
+            <div class="reveal">
+                <p class="section-tag mb-3">What We Do</p>
+                <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.75rem;">Production Services</h2>
+                <p style="color:#555;font-size:0.95rem;max-width:480px;line-height:1.8;margin-bottom:3rem;">Full-spectrum creative media production — from raw footage to final cut, brand film to social content.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">🎬</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Video Editing</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">Cinematic cuts, color grading, sound design, and post-production for any format — short films, reels, brand videos.</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">🎥</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Cinematography</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">On-location shooting with a director's eye — product shoots, event coverage, documentary, and lifestyle content.</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">✨</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Motion Graphics</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">Animated logos, title sequences, lower thirds, and motion design that bring your brand to life on screen.</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">📱</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Content Creation</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">Social-first content optimized for TikTok, Instagram Reels, YouTube Shorts, and Facebook — scroll-stopping, shareable work.</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">🎞️</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Brand Films</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">Compelling visual narratives for businesses — commercials, product launches, and brand identity films.</p>
+                </div>
+                <div class="service-card">
+                    <div style="font-size:2rem;margin-bottom:1rem;">🎵</div>
+                    <h3 style="font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:#e0e0e0;">Music Video Production</h3>
+                    <p style="font-size:0.83rem;color:#555;line-height:1.7;">Concept-to-delivery music video production — direction, shooting, and full post-production with cinematic quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ YOUTUBE FEED ═══════════════════════════════════════ -->
+    <section id="youtube" class="yt-section">
+        <div class="section-inner">
+            <div class="reveal">
+                <p class="section-tag mb-3">Latest Content</p>
+                <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.75rem;">YouTube Channel</h2>
+                <p style="color:#555;font-size:0.9rem;max-width:500px;line-height:1.8;margin-bottom:2.5rem;">
+                    Watch our latest productions directly — new videos appear here automatically as they're published on our channel.
+                </p>
+            </div>
+
+            <!-- Featured / Latest video embed -->
+            <div class="yt-hero reveal">
+                <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+                    <div style="width:36px;height:36px;background:#ff0000;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">▶</div>
+                    <div>
+                        <p style="font-weight:700;font-size:0.9rem;">GStudios · Latest Upload</p>
+                        <p style="font-size:0.75rem;color:#555;">Auto-updates when new videos are published</p>
+                    </div>
+                    <a href="https://youtube.com/@gstudios.official" target="_blank"
+                       style="margin-left:auto;font-size:0.72rem;font-weight:700;color:#ff0000;border:1px solid rgba(255,0,0,0.3);padding:0.3rem 0.9rem;border-radius:100px;text-decoration:none;white-space:nowrap;">
+                        Subscribe ↗
+                    </a>
+                </div>
+                <!-- Latest video from channel — loads the channel's most recent public video -->
+                <div class="yt-embed-wrap">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=user_uploads&list=@gstudios.official&index=1&rel=0&modestbranding=1&showinfo=0"
+                        title="GStudios Latest Video"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Channel playlist embed — shows more videos -->
+            <div class="reveal" style="margin-top:1.5rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                    <p style="font-weight:700;font-size:0.9rem;color:#777;text-transform:uppercase;letter-spacing:0.1em;font-size:0.72rem;">More From The Channel</p>
+                    <a href="https://youtube.com/@gstudios.official" target="_blank"
+                       style="font-size:0.72rem;font-weight:700;color:var(--purple);text-decoration:none;">View All →</a>
+                </div>
+                <div class="yt-embed-wrap" style="padding-bottom:40%;">
+                    <iframe
+                        src="https://www.youtube.com/embed?listType=user_uploads&list=@gstudios.official&rel=0&modestbranding=1"
+                        title="GStudios Videos"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ WORK REEL ═══════════════════════════════════════ -->
+    <section>
+        <div class="section-inner">
+            <div class="reveal">
+                <p class="section-tag mb-3">Portfolio</p>
+                <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.75rem;">Selected Work</h2>
+                <p style="color:#555;font-size:0.9rem;max-width:480px;line-height:1.8;margin-bottom:3rem;">A showcase of productions across formats, industries, and styles.</p>
+            </div>
+            <div class="reel-grid reveal">
+                <div class="reel-card">
+                    <div class="reel-thumb">
+                        <img src="assets/video editing.PNG" alt="Video Editing">
+                    </div>
+                    <div class="reel-body">
+                        <div class="reel-tag">Video Editing</div>
+                        <div class="reel-title">Cinematic Post-Production</div>
+                        <div class="reel-desc">Color grading, cuts, and audio design delivering broadcast-quality output for brands and creators.</div>
+                    </div>
+                </div>
+                <div class="reel-card">
+                    <div class="reel-thumb">
+                        <img src="assets/cinematography.png" alt="Cinematography">
+                    </div>
+                    <div class="reel-body">
+                        <div class="reel-tag">Cinematography</div>
+                        <div class="reel-title">On-Location Production</div>
+                        <div class="reel-desc">Director-level shooting for events, product reveals, and lifestyle campaigns with premium visual composition.</div>
+                    </div>
+                </div>
+                <div class="reel-card">
+                    <div class="reel-thumb">
+                        <img src="assets/branding.PNG" alt="Branding">
+                    </div>
+                    <div class="reel-body">
+                        <div class="reel-tag">Motion Graphics</div>
+                        <div class="reel-title">Brand Visual Identity</div>
+                        <div class="reel-desc">Animated logos, title cards, and motion sequences that reinforce brand storytelling across digital platforms.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ SOCIALS HUB ═══════════════════════════════════════ -->
+    <section id="socials" style="background:#0a0a0a;">
+        <div class="section-inner">
+            <div class="reveal">
+                <p class="section-tag mb-3">Find Us Online</p>
+                <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:0.75rem;">GStudios Social Hub</h2>
+                <p style="color:#555;font-size:0.9rem;max-width:500px;line-height:1.8;margin-bottom:0.5rem;">
+                    Follow along across every platform — behind-the-scenes, new content, project drops, and more.
+                </p>
+                <p style="font-size:0.75rem;color:#333;margin-bottom:2.5rem;">
+                    💡 TikTok, Fiverr, Indeed, and Upwork profiles coming soon — stay tuned.
+                </p>
+            </div>
+
+            <div class="platform-grid reveal">
+
+                <!-- YouTube -->
+                <a href="https://youtube.com/@gstudios.official?si=3s-c-LYus4iYNeF6" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:rgba(255,0,0,0.1);">📺</div>
+                    <div>
+                        <div class="platform-name">YouTube</div>
+                        <div class="platform-handle">@gstudios.official</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/gstudiosofficial" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:linear-gradient(135deg,rgba(193,53,132,0.15),rgba(131,58,180,0.15));">📸</div>
+                    <div>
+                        <div class="platform-name">Instagram</div>
+                        <div class="platform-handle">@gstudiosofficial</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://www.tiktok.com/@gcoreofficial" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:rgba(255,255,255,0.05);">🎵</div>
+                    <div>
+                        <div class="platform-name">TikTok</div>
+                        <div class="platform-handle">@gcoreofficial</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/share/1G52W3qpPX/?mibextid=wwXIfr" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:rgba(24,119,242,0.1);">📘</div>
+                    <div>
+                        <div class="platform-name">Facebook</div>
+                        <div class="platform-handle">GStudios Official</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/g-core" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:rgba(0,119,181,0.1);">💼</div>
+                    <div>
+                        <div class="platform-name">LinkedIn</div>
+                        <div class="platform-handle">G-CORE</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- Fiverr -->
+                <a href="https://www.fiverr.com/s/R7YagqV" target="_blank" class="platform-card hover-glow">
+                    <div class="platform-icon" style="background:rgba(29,191,115,0.1);">💚</div>
+                    <div>
+                        <div class="platform-name">Fiverr</div>
+                        <div class="platform-handle">@g_tech_1</div>
+                        <span class="platform-badge badge-live">● LIVE</span>
+                    </div>
+                </a>
+
+                <!-- Indeed -->
+                <a href="#" class="platform-card" style="opacity:0.5;">
+                    <div class="platform-icon" style="background:rgba(46,93,170,0.1);">🔵</div>
+                    <div>
+                        <div class="platform-name">Indeed</div>
+                        <div class="platform-handle">Profile coming soon</div>
+                        <span class="platform-badge badge-soon">⌛ COMING SOON</span>
+                    </div>
+                </a>
+
+                <!-- Upwork -->
+                <a href="#" class="platform-card" style="opacity:0.5;pointer-events:none;">
+                    <div class="platform-icon" style="background:rgba(20,176,83,0.1);">🟢</div>
+                    <div>
+                        <div class="platform-name">Upwork</div>
+                        <div class="platform-handle">Profile coming soon</div>
+                        <span class="platform-badge badge-soon">⌛ COMING SOON</span>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Social note -->
+            <div class="reveal" style="margin-top:2rem;padding:1.25rem 1.5rem;background:rgba(188,19,254,0.04);border:1px solid rgba(188,19,254,0.1);border-radius:14px;">
+                <p style="font-size:0.8rem;color:#555;line-height:1.7;">
+                    <strong style="color:#888;">📌 How the social feed works:</strong> YouTube videos embed and play directly on this page.
+                    Instagram, TikTok, and Facebook require you to visit the platform directly due to their embed restrictions —
+                    clicking any card opens your profile in a new tab. As soon as Indeed, and Upwork profiles are ready,
+                    their cards above will activate automatically.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ CTA ═══════════════════════════════════════ -->
+    <section>
+        <div class="section-inner reveal" style="text-align:center;">
+            <p class="section-tag mb-4">Let's Create</p>
+            <h2 style="font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-1px;margin-bottom:1rem;">
+                Got a project in mind?
+            </h2>
+            <p style="color:#555;font-size:1rem;max-width:480px;margin:0 auto 2.5rem;line-height:1.8;">
+                Whether it's a brand film, social content, or a full cinematic production — let's talk and make it happen.
+            </p>
+            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                <a href="contact.html" style="padding:1rem 2.5rem;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;font-weight:700;border-radius:100px;text-decoration:none;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.05em;transition:0.25s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">Start a Project →</a>
+                <a href="https://youtube.com/@gstudios.official" target="_blank" style="padding:1rem 2.5rem;border:1px solid var(--border);color:#fff;font-weight:700;border-radius:100px;text-decoration:none;font-size:0.88rem;text-transform:uppercase;letter-spacing:0.05em;transition:0.25s;" onmouseover="this.style.borderColor='var(--purple)';this.style.color='var(--purple)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='#fff'">Watch Our Work ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 px-4">
+            <div>
+                <div style="font-size:1.2rem;font-weight:700;letter-spacing:-0.5px;margin-bottom:0.2rem;">G<span style="color:#22d3ee;">-CORE</span></div>
+                <p style="color:#333;font-size:0.72rem;">Technology · Media · Lifestyle</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:1.5rem;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#444;">
+                <a href="index.html" style="color:#444;text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#444'">Home</a>
+                <a href="gtech.html" style="color:#444;text-decoration:none;" onmouseover="this.style.color='#00f2ff'" onmouseout="this.style.color='#444'">GTech</a>
+                <a href="portfolio/portfolio.html" style="color:#444;text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#444'">Portfolio</a>
+                <a href="fashion.html" style="color:#444;text-decoration:none;" onmouseover="this.style.color='#ffc400'" onmouseout="this.style.color='#444'">Grooming</a>
+                <a href="contact.html" style="color:#444;text-decoration:none;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#444'">Contact</a>
+            </div>
+            <p style="color:#333;font-size:0.72rem;">© 2025 G-CORE · GStudios. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleMobile() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+        // Reveal on scroll
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+</body>
+</html>
