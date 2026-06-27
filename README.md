@@ -10,8 +10,7 @@ The website is designed with a clean UI, responsive layout, and structured navig
 
 ## Live Demo
 
-(After hosting on GitHub Pages, add your link here)
-
+https://g-tech-1.github.io/GCORE-DIGITALS/
 ---
 
 ## Features
